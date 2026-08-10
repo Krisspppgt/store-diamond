@@ -35,6 +35,11 @@ return [
         ],
     ],
 
+    'apigames' => [
+    'merchant_id' => env('APIGAMES_MERCHANT_ID'),
+    'secret_key' => env('APIGAMES_SECRET_KEY'),
+    ],
+
     'admin_whatsapp' => env('ADMIN_WHATSAPP_NUMBER'),
 
 ];

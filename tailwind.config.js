@@ -11,8 +11,21 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                brand: {
+                    bg: '#0B0F1A',
+                    surface: '#131B2E',
+                    surfacelight: '#1B2540',
+                    cyan: '#00D9FF',
+                    gold: '#FFB800',
+                    text: '#F4F6FB',
+                    muted: '#8B93A7',
+                },
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
+                display: ['Rajdhani', ...defaultTheme.fontFamily.sans],
+                mono: ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
             },
         },
     },

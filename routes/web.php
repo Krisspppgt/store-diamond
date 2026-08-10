@@ -7,6 +7,7 @@ use App\Http\Controllers\JokiController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\MidtransWebhookController;
+use App\Services\ApiGamesService;
 
 // Alias Controller khusus Admin
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -106,37 +107,20 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 Route::post('/webhook/midtrans', [MidtransWebhookController::class, 'handle'])
     ->name('webhook.midtrans');
 
-/*
-|--------------------------------------------------------------------------
-| Route Debugging (Sementara)
-|--------------------------------------------------------------------------
-*/
-Route::get('/debug-qr', function () {
-    $payment = \App\Models\Payment::latest()->first();
-    return response($payment->qr_string, 200)->header('Content-Type', 'text/plain');
-});
 
-Route::get('/debug-simulate-payment', function () {
-    $order = \App\Models\Order::latest()->first();
-    $serverKey = config('midtrans.server_key');
+Route::post('/topup/check-nickname', function (\Illuminate\Http\Request $request) {
+    $request->validate([
+        'game_user_id' => 'required|string',
+        'game_zone_id' => 'required|string',
+    ]);
 
-    $payload = [
-        'order_id' => $order->invoice_number,
-        'status_code' => '200',
-        'gross_amount' => number_format($order->total_price, 2, '.', ''),
-        'transaction_status' => 'settlement',
-    ];
-
-    $payload['signature_key'] = hash('sha512',
-        $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . $serverKey
+    $result = (new ApiGamesService())->checkMlbbNickname(
+        $request->game_user_id,
+        $request->game_zone_id
     );
 
-    $fakeRequest = \Illuminate\Http\Request::create('/webhook/midtrans', 'POST', $payload);
-    $controller = new \App\Http\Controllers\MidtransWebhookController();
-
-    return $controller->handle($fakeRequest);
-});
-
+    return response()->json($result);
+})->name('topup.check-nickname');    
 /*
 |--------------------------------------------------------------------------
 | Route Bawaan Breeze (login, register, dll)

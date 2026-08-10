@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-display font-semibold text-xl text-brand-text tracking-wide">
             {{ $gameAccount->title }}
         </h2>
     </x-slot>
@@ -8,9 +8,8 @@
     <div class="py-8">
         <div class="max-w-3xl mx-auto px-4">
 
-            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="bg-brand-surface rounded-xl border border-brand-surfacelight overflow-hidden">
 
-                {{-- Galeri Foto --}}
                 @if ($gameAccount->images->count() > 0)
                     <div class="grid grid-cols-{{ min($gameAccount->images->count(), 3) }} gap-1">
                         @foreach ($gameAccount->images as $image)
@@ -23,27 +22,26 @@
                 <div class="p-6 space-y-4">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-sm text-gray-500">Rank</p>
-                            <p class="font-semibold">{{ $gameAccount->rank }}</p>
+                            <p class="text-sm text-brand-muted">Rank</p>
+                            <p class="font-semibold text-brand-text">{{ $gameAccount->rank }}</p>
                         </div>
-                        <p class="text-2xl font-bold text-indigo-600">
+                        <p class="text-2xl font-display font-bold text-brand-cyan">
                             Rp{{ number_format($gameAccount->price, 0, ',', '.') }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-sm text-gray-500 mb-1">Deskripsi</p>
-                        <p class="text-gray-700 whitespace-pre-line">{{ $gameAccount->description }}</p>
+                        <p class="text-sm text-brand-muted mb-1">Deskripsi</p>
+                        <p class="text-brand-text whitespace-pre-line">{{ $gameAccount->description }}</p>
                     </div>
 
                     <div>
-                        <p class="text-sm text-gray-500">Dijual oleh</p>
-                        <p class="font-medium">{{ $gameAccount->seller->name ?? 'Pengguna KrissStore' }}</p>
+                        <p class="text-sm text-brand-muted">Dijual oleh</p>
+                        <p class="font-medium text-brand-text">{{ $gameAccount->seller->name ?? 'Pengguna KrissStore' }}</p>
                     </div>
 
-                    <hr>
+                    <hr class="border-brand-surfacelight">
 
-                    {{-- Tombol Aksi WhatsApp --}}
                     <div class="space-y-3">
                         @php
                             $sellerMessage = rawurlencode("Halo, saya tertarik dengan akun \"{$gameAccount->title}\" seharga Rp" . number_format($gameAccount->price, 0, ',', '.') . " yang Anda jual di KrissStore.");
@@ -54,16 +52,16 @@
                         @endphp
 
                         <a href="https://wa.me/{{ $sellerWa }}?text={{ $sellerMessage }}" target="_blank"
-                           class="block w-full text-center bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-700 transition">
+                           class="block w-full text-center bg-green-600 text-white font-display font-semibold py-3 rounded-lg hover:bg-green-700 transition">
                             Chat Penjual via WhatsApp
                         </a>
 
                         <a href="https://wa.me/{{ $adminWa }}?text={{ $adminMessage }}" target="_blank"
-                           class="block w-full text-center bg-white border-2 border-indigo-600 text-indigo-600 font-semibold py-3 rounded-lg hover:bg-indigo-50 transition">
+                           class="block w-full text-center bg-transparent border-2 border-brand-cyan text-brand-cyan font-display font-semibold py-3 rounded-lg hover:bg-brand-cyan/10 transition">
                             Gunakan Jasa Rekber Admin
                         </a>
 
-                        <p class="text-xs text-gray-400 text-center">
+                        <p class="text-xs text-brand-muted text-center">
                             ⚠️ KrissStore tidak bertanggung jawab atas transaksi langsung antar pengguna.
                             Disarankan menggunakan jasa rekber untuk keamanan transaksi.
                         </p>
