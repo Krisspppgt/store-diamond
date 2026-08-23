@@ -8,7 +8,41 @@
     <div class="py-8">
         <div class="max-w-xl mx-auto px-4">
 
-            <div class="bg-brand-surface rounded-xl border border-brand-surfacelight p-6 space-y-6">
+            @php
+                $statusColor = match($order->status) {
+                    'pending' => 'bg-brand-gold/15 text-brand-gold',
+                    'paid', 'processing' => 'bg-brand-cyan/15 text-brand-cyan',
+                    'completed' => 'bg-green-500/15 text-green-400',
+                    'expired', 'failed', 'cancelled' => 'bg-red-500/15 text-red-400',
+                    default => 'bg-brand-surfacelight text-brand-muted',
+                };
+                $statusLabel = match($order->status) {
+                    'pending' => 'MENUNGGU PEMBAYARAN',
+                    'paid' => 'PEMBAYARAN DITERIMA',
+                    'processing' => 'SEDANG DIPROSES',
+                    'completed' => 'PESANAN SELESAI',
+                    'expired' => 'PEMBAYARAN KEDALUWARSA',
+                    'failed' => 'PEMBAYARAN GAGAL',
+                    'cancelled' => 'PESANAN DIBATALKAN',
+                    default => strtoupper($order->status),
+                };
+                $itemName = match($order->order_type) {
+                    'topup' => $order->topupDetail?->product?->name ?? 'Top Up Diamond',
+                    'joki' => trim(($order->jokiDetail?->package?->name ?? 'Jasa Joki').' '.($order->jokiDetail?->option?->name ?? '')),
+                    'account' => $order->accountPurchaseDetail?->gameAccount?->title ?? 'Pembelian Akun Game',
+                    default => 'Pesanan',
+                };
+            @endphp
+
+            <div class="receipt-card animate-receipt-enter bg-brand-surface rounded-xl border border-brand-surfacelight p-6 pb-9 space-y-5 shadow-2xl shadow-black/20">
+
+                <div class="text-center">
+                    @if (in_array($order->status, ['paid', 'processing', 'completed']))
+                        <div class="animate-success-pop mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-green-500/15 text-2xl text-green-400">✓</div>
+                    @endif
+                    <p class="font-display text-2xl font-bold tracking-wide text-brand-text">KRISS STORE</p>
+                    <p class="mt-1 text-xs text-brand-muted">Bukti transaksi digital</p>
+                </div>
 
                 <div class="text-center border-b border-brand-surfacelight pb-4">
                     <p class="text-sm text-brand-muted">No. Invoice</p>
@@ -16,17 +50,8 @@
                 </div>
 
                 <div class="text-center">
-                    @php
-                        $statusColor = match($order->status) {
-                            'pending' => 'bg-brand-gold/15 text-brand-gold',
-                            'paid', 'processing' => 'bg-brand-cyan/15 text-brand-cyan',
-                            'completed' => 'bg-green-500/15 text-green-400',
-                            'expired', 'failed', 'cancelled' => 'bg-red-500/15 text-red-400',
-                            default => 'bg-brand-surfacelight text-brand-muted',
-                        };
-                    @endphp
-                    <span class="inline-block px-4 py-1 rounded-full text-sm font-medium {{ $statusColor }}">
-                        {{ strtoupper($order->status) }}
+                    <span class="inline-block rounded-full px-4 py-1 text-sm font-medium {{ $statusColor }} {{ in_array($order->status, ['pending', 'paid', 'processing']) ? 'animate-status-pulse' : '' }}">
+                        {{ $statusLabel }}
                     </span>
                 </div>
 
@@ -63,6 +88,35 @@
                         <p>Pembayaran berhasil diterima. Pesanan Anda sedang diproses.</p>
                     </div>
                 @endif
+
+                <div class="receipt-divider pt-4 space-y-3 text-sm">
+                    <div class="flex items-start justify-between gap-5">
+                        <span class="text-brand-muted">Produk</span>
+                        <span class="max-w-[65%] text-right font-medium text-brand-text">{{ $itemName }}</span>
+                    </div>
+                    <div class="flex justify-between gap-5">
+                        <span class="text-brand-muted">Metode bayar</span>
+                        <span class="font-medium text-brand-text">{{ $order->payment?->payment_gateway === 'midtrans' ? 'QRIS' : strtoupper($order->payment?->payment_gateway ?? '-') }}</span>
+                    </div>
+                    <div class="flex justify-between gap-5">
+                        <span class="text-brand-muted">Waktu pesanan</span>
+                        <span class="text-right text-brand-text">{{ $order->created_at->timezone(config('app.timezone'))->translatedFormat('d M Y, H:i') }}</span>
+                    </div>
+                    @if ($order->payment?->paid_at)
+                        <div class="flex justify-between gap-5">
+                            <span class="text-brand-muted">Dibayar pada</span>
+                            <span class="text-right text-brand-text">{{ $order->payment->paid_at->timezone(config('app.timezone'))->translatedFormat('d M Y, H:i') }}</span>
+                        </div>
+                    @endif
+                    <div class="receipt-divider flex items-center justify-between pt-4 text-base">
+                        <span class="font-semibold text-brand-text">Total pembayaran</span>
+                        <span class="font-mono font-bold text-brand-gold">Rp{{ number_format($order->total_price, 0, ',', '.') }}</span>
+                    </div>
+                </div>
+
+                <p class="border-t border-brand-surfacelight pt-4 text-center text-xs leading-relaxed text-brand-muted">
+                    Simpan nomor invoice ini untuk melacak pesanan Anda. Terima kasih telah berbelanja di Kriss Store.
+                </p>
 
                 <div class="text-center">
                     <a href="{{ route('order.show', $order->invoice_number) }}"

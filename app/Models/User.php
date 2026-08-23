@@ -52,4 +52,14 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function gameAccounts()
+    {
+        return $this->hasMany(GameAccount::class, 'seller_id');
+    }
 }

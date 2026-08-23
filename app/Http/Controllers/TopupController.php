@@ -28,9 +28,10 @@ class TopupController extends Controller
 
         $product = DiamondProduct::findOrFail($validated['diamond_product_id']);
 
-        $order = DB::transaction(function () use ($validated, $product) {
+        $order = DB::transaction(function () use ($validated, $product, $request) {
             $order = Order::create([
                 'invoice_number' => 'KS-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6)),
+                'user_id' => $request->user()?->id,
                 'order_type' => 'topup',
                 'total_price' => $product->price,
                 'whatsapp_number' => $validated['whatsapp_number'],

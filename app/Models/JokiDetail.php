@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class JokiDetail extends Model
 {
     protected $fillable = [
-        'order_id', 'joki_package_id',
+        'order_id', 'joki_package_id', 'joki_package_option_id',
         'game_login_encrypted', 'hero_request', 'notes'
     ];
 
@@ -23,5 +23,9 @@ class JokiDetail extends Model
     public function package()
     {
         return $this->belongsTo(JokiPackage::class, 'joki_package_id');
+    }
+    public function option()
+    {
+    return $this->belongsTo(JokiPackageOption::class, 'joki_package_option_id');
     }
 }

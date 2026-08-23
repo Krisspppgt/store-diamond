@@ -1,31 +1,34 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-    </div>
+    <x-auth-card
+        title="Verifikasi Email"
+        subtitle="Sebelum lanjut, verifikasi alamat email-mu dengan klik link yang kami kirim.">
 
-    @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
-    @endif
-
-    <div class="mt-4 flex items-center justify-between">
-        <form method="POST" action="{{ route('verification.send') }}">
-            @csrf
-
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
+        @if (session('status') == 'verification-link-sent')
+            <div class="mb-4 text-sm text-brand-cyan bg-brand-cyan/10 border border-brand-cyan/30 rounded-lg px-4 py-3">
+                Link verifikasi baru sudah dikirim ke email-mu.
             </div>
-        </form>
+        @endif
 
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
+        <p class="text-sm text-brand-muted mb-6 leading-relaxed">
+            Tidak menerima email? Cek folder spam, atau kirim ulang link verifikasi di bawah.
+        </p>
 
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
-            </button>
-        </form>
-    </div>
+        <div class="space-y-4">
+            <form method="POST" action="{{ route('verification.send') }}">
+                @csrf
+                <button type="submit"
+                    class="w-full bg-brand-cyan text-brand-bg font-display font-semibold text-lg py-3 rounded-lg hover:opacity-90 transition">
+                    Kirim Ulang Email Verifikasi
+                </button>
+            </form>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit"
+                    class="w-full border border-brand-surfacelight text-brand-muted font-medium text-sm py-2.5 rounded-lg hover:text-brand-text hover:border-brand-muted transition">
+                    Keluar
+                </button>
+            </form>
+        </div>
+    </x-auth-card>
 </x-guest-layout>

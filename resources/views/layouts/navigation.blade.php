@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-brand-bg border-b border-brand-surfacelight">
+<nav x-data="{ open: false }" class="relative z-50 bg-brand-bg border-b border-brand-surfacelight">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
@@ -28,9 +28,9 @@
                        class="px-3 py-2 rounded-lg text-sm font-medium transition {{ request()->routeIs('accounts.*') ? 'text-brand-cyan bg-brand-surface' : 'text-brand-muted hover:text-brand-text' }}">
                         Jual Akun
                     </a>
-                    <a href="{{ route('order.tracking.form') }}"
-                       class="px-3 py-2 rounded-lg text-sm font-medium transition {{ request()->routeIs('order.tracking*') ? 'text-brand-cyan bg-brand-surface' : 'text-brand-muted hover:text-brand-text' }}">
-                        Lacak Pesanan
+                    <a href="{{ route('calculator.index') }}"
+                       class="px-3 py-2 rounded-lg text-sm font-medium transition {{ request()->routeIs('calculator.*') ? 'text-brand-cyan bg-brand-surface' : 'text-brand-muted hover:text-brand-text' }}">
+                        Kalkulator
                     </a>
                 </div>
             </div>
@@ -55,6 +55,7 @@
                         </x-slot>
                         <x-slot name="content">
                             <x-dropdown-link :href="route('dashboard')">{{ __('Dashboard') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('order.tracking.form')">Lacak Pesanan</x-dropdown-link>
                             <x-dropdown-link :href="route('profile.edit')">{{ __('Profile') }}</x-dropdown-link>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -88,11 +89,11 @@
             <a href="{{ route('topup.create') }}" class="block py-2 text-brand-muted hover:text-brand-text">Top Up</a>
             <a href="{{ route('joki.create') }}" class="block py-2 text-brand-muted hover:text-brand-text">Jasa Joki</a>
             <a href="{{ route('accounts.index') }}" class="block py-2 text-brand-muted hover:text-brand-text">Jual Akun</a>
-            <a href="{{ route('order.tracking.form') }}" class="block py-2 text-brand-muted hover:text-brand-text">Lacak Pesanan</a>
+            <a href="{{ route('calculator.index') }}" class="block py-2 text-brand-muted hover:text-brand-text">Kalkulator</a>
         </div>
 
         @auth
-        <div class="pt-4 pb-1 border-t border-brand-surfacelight px-4">
+        <div class="pt-4 pb-4 border-t border-brand-surfacelight px-4">
             <div class="text-brand-text font-medium">{{ Auth::user()->name }}</div>
             <div class="text-sm text-brand-muted">{{ Auth::user()->email }}</div>
             <div class="mt-3 space-y-1">
@@ -100,12 +101,22 @@
                     <a href="{{ route('admin.dashboard') }}" class="block py-2 text-brand-gold">Panel Admin</a>
                 @endif
                 <a href="{{ route('dashboard') }}" class="block py-2 text-brand-muted hover:text-brand-text">Dashboard</a>
+                <a href="{{ route('order.tracking.form') }}" class="block py-2 text-brand-muted hover:text-brand-text">Lacak Pesanan</a>
                 <a href="{{ route('profile.edit') }}" class="block py-2 text-brand-muted hover:text-brand-text">Profile</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="block py-2 text-brand-muted hover:text-brand-text">Log Out</button>
                 </form>
             </div>
+        </div>
+        @else
+        <div class="pt-4 pb-4 border-t border-brand-surfacelight px-4 flex gap-3">
+            <a href="{{ route('login') }}" class="flex-1 text-center text-sm font-medium text-brand-muted border border-brand-surfacelight py-2.5 rounded-lg hover:text-brand-text hover:border-brand-muted transition">
+                Masuk
+            </a>
+            <a href="{{ route('register') }}" class="flex-1 text-center text-sm font-medium bg-brand-cyan text-brand-bg py-2.5 rounded-lg hover:opacity-90 transition">
+                Daftar
+            </a>
         </div>
         @endauth
     </div>

@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>KrissStore — Top Up Diamond, Jasa Joki & Jual Akun MLBB</title>
 
+    <meta name="description" content="Top up Diamond Mobile Legends, jasa joki, dan jual-beli akun dengan pembayaran QRIS serta pelacakan pesanan di KrissStore.">
+    <meta property="og:title" content="KrissStore - Top Up Diamond, Jasa Joki & Jual Akun MLBB">
+    <meta property="og:description" content="Top up MLBB via QRIS, jasa joki, dan marketplace akun dengan alur rekber.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url('/') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=rajdhani:500,600,700|plus-jakarta-sans:400,500,600,700|jetbrains-mono:400,500" rel="stylesheet" />
 
@@ -17,7 +22,7 @@
     {{-- HERO --}}
     <section class="relative overflow-hidden">
         {{-- Faceted diamond backdrop --}}
-        <div class="absolute -right-24 top-0 opacity-80 pointer-events-none select-none">
+        <div class="hero-diamond absolute -right-24 top-0 opacity-80 pointer-events-none select-none">
             <svg width="620" height="620" viewBox="0 0 620 620" fill="none">
                 <polygon points="310,40 460,180 310,320 160,180" fill="#131B2E"/>
                 <polygon points="160,180 310,320 310,40" fill="#00D9FF" fill-opacity="0.18"/>
@@ -30,7 +35,7 @@
             </svg>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-28">
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-28" data-reveal>
             <p class="font-mono text-xs tracking-[0.3em] text-brand-gold mb-5">
                 TOP UP · JASA JOKI · JUAL AKUN
             </p>
@@ -63,7 +68,7 @@
         <div class="grid md:grid-cols-3 gap-5">
 
             {{-- Top Up --}}
-            <a href="{{ route('topup.create') }}" class="group block bg-brand-surface p-7 pb-9 hover:bg-brand-surfacelight transition"
+            <a href="{{ route('topup.create') }}" class="group block bg-brand-surface p-7 pb-9 hover:bg-brand-surfacelight transition" data-reveal
                style="clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%)">
                 <div class="w-11 h-11 flex items-center justify-center mb-5" style="background:#00D9FF1a; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)">
                     <span class="text-brand-cyan text-xl">◆</span>
@@ -76,7 +81,7 @@
             </a>
 
             {{-- Joki --}}
-            <a href="{{ route('joki.create') }}" class="group block bg-brand-surface p-7 pb-9 hover:bg-brand-surfacelight transition"
+            <a href="{{ route('joki.create') }}" class="group block bg-brand-surface p-7 pb-9 hover:bg-brand-surfacelight transition" data-reveal
                style="clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%)">
                 <div class="w-11 h-11 flex items-center justify-center mb-5" style="background:#FFB8001a; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)">
                     <span class="text-brand-gold text-xl">◆</span>
@@ -89,7 +94,7 @@
             </a>
 
             {{-- Jual Akun --}}
-            <a href="{{ route('accounts.index') }}" class="group block bg-brand-surface p-7 pb-9 hover:bg-brand-surfacelight transition"
+            <a href="{{ route('accounts.index') }}" class="group block bg-brand-surface p-7 pb-9 hover:bg-brand-surfacelight transition" data-reveal
                style="clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%)">
                 <div class="w-11 h-11 flex items-center justify-center mb-5" style="background:#00D9FF1a; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)">
                     <span class="text-brand-cyan text-xl">◆</span>
@@ -123,6 +128,30 @@
                     <p class="text-brand-text font-medium mb-1">Lacak kapan saja</p>
                     <p class="text-brand-muted text-sm">Cek status pesanan langsung pakai nomor invoice, tanpa perlu login.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-t border-brand-surfacelight">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12">
+            <div>
+                <p class="font-mono text-xs tracking-[0.2em] text-brand-gold mb-3">BELI AKUN TANPA WAS-WAS</p>
+                <h2 class="font-display font-bold text-3xl text-brand-text">Alur rekber yang jelas.</h2>
+                <ol class="mt-7 space-y-4 text-sm">
+                    <li class="flex gap-4"><span class="font-mono text-brand-cyan">01</span><span class="text-brand-muted"><strong class="text-brand-text">Pilih akun terverifikasi.</strong> Setiap listing direview sebelum ditayangkan.</span></li>
+                    <li class="flex gap-4"><span class="font-mono text-brand-cyan">02</span><span class="text-brand-muted"><strong class="text-brand-text">Bayar lewat QRIS.</strong> Akun direservasi 15 menit agar tidak dibeli bersamaan.</span></li>
+                    <li class="flex gap-4"><span class="font-mono text-brand-cyan">03</span><span class="text-brand-muted"><strong class="text-brand-text">Pantau pesanan.</strong> Admin mengawal proses serah-terima melalui status pesanan.</span></li>
+                </ol>
+            </div>
+            <div class="bg-brand-surface border border-brand-surfacelight rounded-xl p-7">
+                <p class="font-mono text-xs tracking-[0.2em] text-brand-cyan mb-3">BANTUAN</p>
+                <h2 class="font-display font-bold text-2xl text-brand-text">Pertanyaan umum</h2>
+                <div class="mt-5 space-y-4 text-sm">
+                    <div><p class="text-brand-text font-medium">Berapa lama top up diproses?</p><p class="text-brand-muted mt-1">Status pembayaran diperbarui otomatis setelah QRIS terverifikasi. Proses masuk bergantung pada layanan game.</p></div>
+                    <div><p class="text-brand-text font-medium">Bagaimana cara melacak pesanan?</p><p class="text-brand-muted mt-1">Gunakan nomor invoice di halaman lacak pesanan, tanpa perlu masuk akun.</p></div>
+                    <div><p class="text-brand-text font-medium">Apakah data joki aman?</p><p class="text-brand-muted mt-1">Data login disimpan terenkripsi. Kami tetap menyarankan mengganti kata sandi setelah layanan selesai.</p></div>
+                </div>
+                <a href="{{ route('order.tracking.form') }}" class="inline-block mt-6 text-sm font-medium text-brand-cyan hover:underline">Lacak pesanan Anda →</a>
             </div>
         </div>
     </section>

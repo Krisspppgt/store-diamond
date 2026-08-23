@@ -10,7 +10,13 @@ class OrderController extends Controller
     // Halaman detail order + tampilan QRIS
     public function show(string $invoice_number)
     {
-        $order = Order::with(['payment'])
+        $order = Order::with([
+            'payment',
+            'topupDetail.product',
+            'jokiDetail.package',
+            'jokiDetail.option',
+            'accountPurchaseDetail.gameAccount',
+        ])
             ->where('invoice_number', $invoice_number)
             ->firstOrFail();
 

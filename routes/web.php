@@ -1,18 +1,21 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\TopupController;
-use App\Http\Controllers\JokiController;
-use App\Http\Controllers\OrderController;
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\MidtransWebhookController;
-use App\Services\ApiGamesService;
-
-// Alias Controller khusus Admin
-use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\AccountPurchaseController;
+use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\Admin\AccountController as AdminAccountController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JokiController;
+use App\Http\Controllers\MidtransWebhookController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
+// Alias Controller khusus Admin
+use App\Http\Controllers\TopupController;
+use App\Services\ApiGamesService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,14 +26,16 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+Route::get('/kalkulator', [CalculatorController::class, 'index'])->name('calculator.index');
+
 /*
 |--------------------------------------------------------------------------
 | Dashboard User (Bawaan Breeze)
 |--------------------------------------------------------------------------
 */
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 /*
 |--------------------------------------------------------------------------
@@ -70,8 +75,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/accounts', [AccountController::class, 'index'])->name('accounts.index');
     Route::get('/accounts/sell', [AccountController::class, 'create'])->name('accounts.create');
     Route::post('/accounts/sell', [AccountController::class, 'store'])->name('accounts.store');
+    Route::get('/accounts/{gameAccount}/edit', [AccountController::class, 'edit'])->name('accounts.edit');
+    Route::patch('/accounts/{gameAccount}', [AccountController::class, 'update'])->name('accounts.update');
+    Route::delete('/accounts/{gameAccount}', [AccountController::class, 'destroy'])->name('accounts.destroy');
+    Route::post('/accounts/{gameAccount}/purchase', [AccountPurchaseController::class, 'store'])->name('accounts.purchase');
     Route::get('/accounts/{gameAccount}', [AccountController::class, 'show'])->name('accounts.show');
-}); 
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -107,20 +116,19 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 Route::post('/webhook/midtrans', [MidtransWebhookController::class, 'handle'])
     ->name('webhook.midtrans');
 
-
-Route::post('/topup/check-nickname', function (\Illuminate\Http\Request $request) {
+Route::post('/topup/check-nickname', function (Request $request) {
     $request->validate([
         'game_user_id' => 'required|string',
         'game_zone_id' => 'required|string',
     ]);
 
-    $result = (new ApiGamesService())->checkMlbbNickname(
+    $result = (new ApiGamesService)->checkMlbbNickname(
         $request->game_user_id,
         $request->game_zone_id
     );
 
     return response()->json($result);
-})->name('topup.check-nickname');    
+})->name('topup.check-nickname');
 /*
 |--------------------------------------------------------------------------
 | Route Bawaan Breeze (login, register, dll)
